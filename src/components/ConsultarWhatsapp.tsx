@@ -54,7 +54,7 @@ export function ConsultarWhatsapp({
   }
 
   return (
-    <div ref={caja} className="relative inline-block">
+    <div ref={caja} className={`relative ${className.includes('w-full') ? 'block w-full' : 'inline-block'}`}>
       <button
         type="button"
         onClick={() => setAbierto((v) => !v)}
@@ -68,7 +68,7 @@ export function ConsultarWhatsapp({
       {abierto && (
         <div
           role="menu"
-          className={`absolute z-50 w-60 overflow-hidden rounded-md border border-linea bg-white shadow-xl ${
+          className={`absolute z-50 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-linea bg-white shadow-xl ${
             direccion === 'arriba' ? 'bottom-full mb-2' : 'top-full mt-2'
           } ${alineacion === 'derecha' ? 'right-0' : 'left-0'}`}
         >
